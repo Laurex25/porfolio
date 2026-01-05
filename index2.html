@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Miguel AZIFAN – Portfolio Rédacteur Web</title>
+    <style>
+      :root {
+        --bg1: #020617;
+        --bg2: #020617;
+        --accent: #38bdf8;
+        --fg: #e5e7eb;
+        --muted: #94a3b8;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ===== BACKGROUND ANIMÉ CONTINU ===== */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+            circle at 20% 30%,
+            rgba(56, 189, 248, 0.15),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 80% 70%,
+            rgba(99, 102, 241, 0.15),
+            transparent 40%
+          );
+        animation: bgMove 20s linear infinite;
+        z-index: -1;
+      }
+      @keyframes bgMove {
+        0% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-40px, 40px);
+        }
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: linear-gradient(120deg, var(--bg1), var(--bg2));
+        color: var(--fg);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: var(--accent);
+      }
+      section {
+        padding: 90px 10%;
+        animation: fadeUp 1s ease forwards;
+      }
+      h1,
+      h2,
+      h3 {
+        margin-bottom: 20px;
+      }
+      h1 {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+      }
+      h2 {
+        font-size: clamp(1.5rem, 4vw, 2.2rem);
+      }
+      .btn {
+        display: inline-block;
+        padding: 16px 32px;
+        margin-top: 24px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #020617;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+      .btn:hover {
+        background: #0ea5e9;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ===== HERO ===== */
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+      .profile {
+        display: flex;
+        justify-content: center;
+      }
+      .profile img {
+        width: 260px;
+        height: 260px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid var(--accent);
+        animation: float 5s ease-in-out infinite;
+        box-shadow: 0 0 40px rgba(56, 189, 248, 0.25);
+      }
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      .hero span {
+        color: var(--accent);
+      }
+      .hero p {
+        margin-top: 18px;
+        max-width: 520px;
+        color: var(--muted);
+      }
+      .social {
+        display: flex;
+        gap: 20px;
+        margin-top: 30px;
+      }
+      .social a {
+        text-decoration: none;
+        color: var(--fg);
+        padding: 12px 22px;
+        border-radius: 12px;
+        border: 1px solid #1e293b;
+        transition: 0.3s;
+      }
+      .social a:hover {
+        background: var(--accent);
+        color: #020617;
+      }
+
+      /* ===== CARDS ===== */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .card,
+      .feature {
+        background: #020617;
+        border: 1px solid #1e293b;
+        padding: 28px;
+        border-radius: 16px;
+        transition: 0.4s;
+        animation: float 4s ease-in-out infinite;
+      }
+      .card:hover,
+      .feature:hover {
+        transform: translateY(-12px);
+        box-shadow: 0 25px 45px rgba(56, 189, 248, 0.2);
+      }
+
+      /* ===== SKILLS ===== */
+      .skills span {
+        display: inline-block;
+        margin: 10px 12px 0 0;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 1px solid #1e293b;
+        background: #020617;
+        animation: float 4s ease-in-out infinite;
+      }
+
+      footer {
+        text-align: center;
+        padding: 40px;
+        border-top: 1px solid #1e293b;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1>Miguel <span>AZIFAN</span></h1>
+        <p>
+          Rédacteur web orienté SEO et conversion. Contenus structurés, lisibles
+          et conçus pour générer des résultats.
+        </p>
+        <div class="social">
+          <a href="https://www.facebook.com/miguel.azifan.2025" target="_blank"
+            >Facebook</a
+          >
+          <a href="https://www.linkedin.com/in/miguel-azifan" target="_blank"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+      <div class="profile">
+        <img src="PHOTO1.jpeg" alt="Miguel AZIFAN" />
+      </div>
+    </section>
+
+    <!-- CE QUE JE PRODUIS -->
+    <section>
+      <h2>Ce que je produis</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Articles SEO</h3>
+          <p>Structure Hn, intention de recherche, optimisation sémantique.</p>
+        </div>
+        <div class="card">
+          <h3>Pages de vente</h3>
+          <p>Copywriting clair, CTA, logique de conversion.</p>
+        </div>
+        <div class="card">
+          <h3>Contenus long format</h3>
+          <p>Pédagogie, storytelling, clarté.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRAVAUX -->
+    <section>
+      <h2>Travaux</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Article SEO – Minimalisme digital</h3>
+          <p>Contenu structuré pour SEO, lisible et orienté résultat.</p>
+          <a
+            href="https://docs.google.com/document/d/1eJPnFHcuV4DIKsluL7tlq8Vl7xz4VKeq6709De5i-7Q/edit?usp=sharing"
+            target="_blank"
+            style="color: var(--accent); text-decoration: none"
+            >Lire l’article →</a
+          >
+        </div>
+        <div class="card">
+          <h3>Page de vente – Formation Productivité Digitale</h3>
+          <p>Objectif : conversion, structure AIDA, CTA clair.</p>
+          <a
+            href="page_de_vente.html"
+            target="_blank"
+            style="color: var(--accent); text-decoration: none"
+            >Voir la page →</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPETENCES -->
+    <section>
+      <h2>Compétences</h2>
+      <div class="skills">
+        <span>SEO on-page</span>
+        <span>Copywriting</span>
+        <span>Recherche mots-clés</span>
+        <span>IA rédactionnelle</span>
+        <span>WordPress</span>
+        <span>Notion</span>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section>
+      <h2>Contact</h2>
+      <p>
+        Email :
+        <a href="mailto:azifanmiguel647@gmail.com">azifanmiguel647@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>© 2026 – Miguel AZIFAN</footer>
+  </body>
+</html>
